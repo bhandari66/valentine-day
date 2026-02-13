@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💘 Sana & Siddhartha 💘</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle, #ffe6ec, #ffb6c1);
+    text-align: center;
+    overflow: hidden;
+  }
+
+  h1 {
+    color: #b30059;
+    margin-top: 20px;
+  }
+
+  .photo-wrapper {
+    margin: 20px auto;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 6px solid #ff2f7d;
+    box-shadow: 0 0 20px rgba(255, 47, 125, 0.6);
+  }
+
+  .photo-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  p {
+    font-size: 20px;
+    color: #660033;
+    padding: 0 12px;
+  }
+
+  .container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+  }
+
+  button {
+    font-size: 18px;
+    padding: 12px 26px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    position: absolute;
+  }
+
+  #yes {
+    background: #ff2f7d;
+    color: white;
+    left: 20%;
+    top: 160px;
+  }
+
+  #no {
+    background: #888;
+    color: white;
+    left: 55%;
+    top: 160px;
+  }
+
+  footer {
+    margin-top: 40px;
+    font-size: 12px;
+    color: #99004d;
+  }
+
+  .heart {
+    position: absolute;
+    color: #ff2f7d;
+    animation: floatUp 6s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-800px); opacity: 0; }
+  }
+
+  .firework {
+    position: absolute;
+    font-size: 24px;
+    animation: explode 1.2s ease-out forwards;
+    pointer-events: none;
+  }
+
+  @keyframes explode {
+    0% { transform: scale(0); opacity: 1; }
+    100% { transform: scale(3); opacity: 0; }
+  }
+</style>
+</head>
+
+<body>
+
+<h1>Happy Valentine’s Day 🌹</h1>
+
+<!-- OUR PHOTO -->
+<div class="photo-wrapper">
+  <img src="our-photo.png" alt="Our Photo ❤️">
+</div>
+
+<p>
+  Sana ❤️<br>
+  तिमी बिना मेरो संसार अधुरो छ ।<br>
+  के तिमी <b>Siddhartha</b> को Valentine बन्छौ ? 💖<br><br>
+  <b>– तिम्रो Siddhartha 💌</b>
+</p>
+
+<div class="container">
+  <button id="yes" onclick="sayYes()">💘 YES 💘</button>
+  <button id="no" onmouseover="runAway()" ontouchstart="runAway()">💔 NO 💔</button>
+</div>
+
+<footer>Sana ❤️ Siddhartha — Always 💞</footer>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7c5e6f35b7.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function sayYes() {
+  document.getElementById("music").play();
+  launchFireworks();
+  alert("Yayyy! 💖\nअब Sana र Siddhartha सँगै छन् 😍\nHappy Valentine’s Day ❤️");
+}
+
+function runAway() {
+  const noBtn = document.getElementById("no");
+  noBtn.style.left = Math.random() * 80 + "%";
+  noBtn.style.top = Math.random() * 220 + "px";
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.bottom = "-20px";
+  heart.style.fontSize = (Math.random() * 25 + 12) + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 500);
+
+function launchFireworks() {
+  for (let i = 0; i < 20; i++) {
+    const fw = document.createElement("div");
+    fw.className = "firework";
+    fw.innerHTML = "🎆";
+    fw.style.left = Math.random() * 100 + "vw";
+    fw.style.top = Math.random() * 100 + "vh";
+    document.body.appendChild(fw);
+    setTimeout(() => fw.remove(), 1200);
+  }
+}
+</script>
+
+</body>
+</html>
